@@ -12,6 +12,8 @@ local default_config = {
   ft = { "*" },
   -- Exclude certain file types from blinds.
   ft_excluded = { "aerial" },
+  -- Exclude preview window types from blinds.
+  previewwindow = false,
 }
 
 function SetBlinds()
@@ -35,7 +37,11 @@ vim.api.nvim_create_autocmd({ "WinLeave" }, {
   pattern = { "*" },
   callback = function()
     local winid = vim.api.nvim_get_current_win()
-    if not vim.list_contains(M.config.ft, "*") and not vim.list_contains(M.config.ft, vim.o.ft) or vim.list_contains(M.config.ft_excluded, vim.o.ft) then
+    if
+      not vim.list_contains(M.config.ft, "*") and not vim.list_contains(M.config.ft, vim.o.ft)
+      or vim.list_contains(M.config.ft_excluded, vim.o.ft)
+      or vim.o.previewwindow and not M.config.previewwindow
+    then
       return
     end
     vim.defer_fn(function()

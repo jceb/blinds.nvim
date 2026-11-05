@@ -31,6 +31,8 @@ Place any value that shall customized inside `opts`:
   ft = { "*" },
   -- Exclude certain file types from blinds.
   excluded = { "aerial" },
+  -- Exclude preview window types from blinds.
+  previewwindow = false,
 }
 ```
 
